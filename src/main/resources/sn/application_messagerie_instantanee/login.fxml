@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+
+<AnchorPane prefHeight="400.0" prefWidth="520.0"
+            xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="sn.application_messagerie_instantanee.controller.LoginController"
+            style="-fx-background-color: #F5F1EB;">
+
+    <VBox alignment="TOP_LEFT" layoutX="60.0" layoutY="50.0" prefWidth="400.0" spacing="0">
+
+        <Label text="MESSAGERIE INSTANTANÉE"
+               style="-fx-font-size: 10px; -fx-text-fill: #8A8070;">
+            <VBox.margin><Insets bottom="14"/></VBox.margin>
+        </Label>
+
+        <Label text="Bon retour parmi nous."
+               style="-fx-font-size: 30px; -fx-text-fill: #0D0D0D; -fx-font-family: 'Georgia'; -fx-font-style: italic;">
+            <VBox.margin><Insets bottom="6"/></VBox.margin>
+        </Label>
+
+        <Label text="Connectez-vous pour rejoindre la conversation."
+               style="-fx-font-size: 13px; -fx-text-fill: #8A8070;">
+            <VBox.margin><Insets bottom="30"/></VBox.margin>
+        </Label>
+
+        <Label text="IDENTIFIANT"
+               style="-fx-font-size: 10px; -fx-text-fill: #8A8070;">
+            <VBox.margin><Insets bottom="6"/></VBox.margin>
+        </Label>
+
+        <TextField fx:id="txt_username"
+                   promptText="Entrez votre identifiant"
+                   prefHeight="42.0" prefWidth="400.0"
+                   style="-fx-background-color: #EDE8DF; -fx-border-color: #D4CDC2; -fx-border-width: 1.5; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 10 16; -fx-font-size: 14px;">
+            <VBox.margin><Insets bottom="18"/></VBox.margin>
+        </TextField>
+
+        <Label text="MOT DE PASSE"
+               style="-fx-font-size: 10px; -fx-text-fill: #8A8070;">
+            <VBox.margin><Insets bottom="6"/></VBox.margin>
+        </Label>
+
+        <PasswordField fx:id="txt_password"
+                       promptText="••••••••"
+                       prefHeight="42.0" prefWidth="400.0"
+                       style="-fx-background-color: #EDE8DF; -fx-border-color: #D4CDC2; -fx-border-width: 1.5; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 10 16; -fx-font-size: 14px;">
+            <VBox.margin><Insets bottom="30"/></VBox.margin>
+        </PasswordField>
+
+        <HBox spacing="12">
+            <Button fx:id="btn_connecter"
+                    text="Se Connecter"
+                    onAction="#seConnecter"
+                    prefHeight="42.0" prefWidth="155.0"
+                    mnemonicParsing="false"
+                    style="-fx-background-color: #0D0D0D; -fx-text-fill: #F5F1EB; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 4; -fx-cursor: hand;"/>
+            <Button text="Créer un compte"
+                    onAction="#allerInscription"
+                    prefHeight="42.0" prefWidth="155.0"
+                    mnemonicParsing="false"
+                    style="-fx-background-color: transparent; -fx-text-fill: #8A8070; -fx-border-color: #D4CDC2; -fx-border-width: 1.5; -fx-border-radius: 4; -fx-background-radius: 4; -fx-font-size: 13px; -fx-cursor: hand;"/>
+        </HBox>
+
+        <Label fx:id="lbl_message"
+               prefWidth="400.0"
+               style="-fx-font-size: 12px; -fx-text-fill: #C84B2F;">
+            <VBox.margin><Insets top="16"/></VBox.margin>
+        </Label>
+
+    </VBox>
+</AnchorPane>
