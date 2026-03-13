@@ -24,7 +24,6 @@ public class LoginController {
     @FXML
     void allerInscription(ActionEvent event) {
         try {
-            // Chemin complet depuis src/main/resources
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/sn/application_messagerie_instantanee/inscription.fxml")
             );

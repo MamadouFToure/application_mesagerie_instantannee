@@ -5,7 +5,6 @@ import javafx.animation.Timeline;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -26,7 +25,6 @@ import java.util.List;
 public class ChatController {
 
     @FXML private Button btn_deconnecter;
-    @FXML private Button btn_envoyer;
     @FXML private Label lbl_user_connecte;
     @FXML private ListView<String> lv_messages;
     @FXML private ListView<String> lv_users;
@@ -36,8 +34,8 @@ public class ChatController {
 
     private User userConnecte;
     private User userSelectionne;
-    private ObservableList<String> messages = FXCollections.observableArrayList();
-    private ObservableList<String> users = FXCollections.observableArrayList();
+    private final ObservableList<String> messages = FXCollections.observableArrayList();
+    private final ObservableList<String> users = FXCollections.observableArrayList();
     private List<User> listeUsers = new ArrayList<>();
     private boolean deconnexionVolontaire = false;
 
@@ -67,15 +65,18 @@ public class ChatController {
                 chargerHistorique(usernameAvecStatut);
             }
         });
+
         demarrerEcoute();
+
         new Thread(() -> {
             try {
                 Thread.sleep(200);
-                Platform.runLater(() -> chargerUtilisateurs());
+                Platform.runLater(this::chargerUtilisateurs);
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
             }
         }).start();
+
         Timeline timeline = new Timeline(
                 new KeyFrame(Duration.seconds(2), e -> chargerUtilisateurs())
         );
@@ -84,7 +85,7 @@ public class ChatController {
     }
 
     @FXML
-    void envoyerMessage(ActionEvent event) {
+    void envoyerMessage() {
         String contenu = txt_message.getText().trim();
         if (contenu.isEmpty() || userSelectionne == null) return;
 
@@ -104,7 +105,7 @@ public class ChatController {
     }
 
     @FXML
-    void seDeconnecter(ActionEvent event) {
+    void seDeconnecter() {
         try {
             deconnexionVolontaire = true;
             Request request = new Request("LOGOUT");
@@ -214,16 +215,12 @@ public class ChatController {
                             }
                             break;
 
-                        case "SEND_MESSAGE":
-                            break;
-
                         case "NEW_MESSAGE":
                             Message message = response.getMessageObj();
                             Platform.runLater(() -> {
                                 String senderUsername = message.getSender().getUsername();
                                 messages.add(senderUsername + " : " + message.getContenu());
                                 chargerUtilisateurs();
-                                // Mettre à jour userSelectionne si pas encore défini
                                 if (userSelectionne == null) {
                                     for (User u : listeUsers) {
                                         if (u.getUsername().equals(senderUsername)) {
@@ -238,7 +235,6 @@ public class ChatController {
                                 }
                             });
                             break;
-
                         default:
                             break;
                     }

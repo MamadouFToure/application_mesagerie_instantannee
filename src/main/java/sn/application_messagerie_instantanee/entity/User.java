@@ -6,6 +6,7 @@ import sn.application_messagerie_instantanee.enumeration.RoleEnum;
 import sn.application_messagerie_instantanee.enumeration.StatusEnum;
 
 import javax.persistence.*;
+import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
@@ -15,6 +16,7 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "users")
 public class User implements Serializable {
+    @Serial
     private static final long serialVersionUID = 1L;
 
     @Id

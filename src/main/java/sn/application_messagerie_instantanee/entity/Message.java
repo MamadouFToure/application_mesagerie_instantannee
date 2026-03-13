@@ -4,6 +4,7 @@ import lombok.*;
 import sn.application_messagerie_instantanee.enumeration.MessageStatusEnum;
 
 import javax.persistence.*;
+import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
@@ -14,6 +15,7 @@ import java.time.LocalDateTime;
 @Table(name = "messages")
 public class Message implements Serializable {
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
     @Id

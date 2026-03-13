@@ -16,13 +16,12 @@ import java.util.logging.Logger;
 
 public class ClientHandler implements Runnable {
 
-    private Socket socket;
-    private ObjectInputStream input;
+    private final Socket socket;
     private ObjectOutputStream output;
     private User userConnecte;
-    private AuthService authService;
-    private MessageService messageService;
-    private UserRepository userRepository;
+    private final AuthService authService;
+    private final MessageService messageService;
+    private final UserRepository userRepository;
     private static final Logger logger = Logger.getLogger(ClientHandler.class.getName());
 
     public ClientHandler(Socket socket) {
@@ -37,7 +36,7 @@ public class ClientHandler implements Runnable {
         try {
             output = new ObjectOutputStream(socket.getOutputStream());
             output.flush();
-            input = new ObjectInputStream(socket.getInputStream());
+            ObjectInputStream input = new ObjectInputStream(socket.getInputStream()); // ✅ variable locale
 
             Request request;
             while ((request = (Request) input.readObject()) != null) {
