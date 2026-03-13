@@ -10,5 +10,4 @@ public interface IMessageRepository {
     List<Message> findConversation(Long senderId, Long receiverId);
     List<Message> findPendingMessages(Long receiverId);
     void update(Message message);
-    void delete(Long id);
 }

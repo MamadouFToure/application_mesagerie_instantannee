@@ -30,7 +30,7 @@ public class MessageService implements IMessageService {
             throw new RuntimeException("Le destinataire n'existe pas.");
         }
 
-        // RG7 : contenu ne doit pas être vide ni dépasser 1000 caractères
+        // RG7 : contenu non vide et max 1000 caractères
         if (contenu == null || contenu.trim().isEmpty()) {
             throw new RuntimeException("Le message ne peut pas être vide.");
         }
@@ -51,7 +51,7 @@ public class MessageService implements IMessageService {
 
     @Override
     public List<Message> getHistorique(Long senderId, Long receiverId) {
-        // RG8 : ordre chronologique (géré dans la requête du repository)
+        // RG8 : ordre chronologique géré dans la requête repository
         return messageRepository.findConversation(senderId, receiverId);
     }
 
@@ -66,15 +66,6 @@ public class MessageService implements IMessageService {
         Message message = messageRepository.findById(messageId);
         if (message != null) {
             message.setStatut(MessageStatusEnum.RECU);
-            messageRepository.update(message);
-        }
-    }
-
-    @Override
-    public void marquerCommeLu(Long messageId) {
-        Message message = messageRepository.findById(messageId);
-        if (message != null) {
-            message.setStatut(MessageStatusEnum.LU);
             messageRepository.update(message);
         }
     }

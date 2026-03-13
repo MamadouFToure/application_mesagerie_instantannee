@@ -6,75 +6,62 @@
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
 
-<AnchorPane prefHeight="400.0" prefWidth="520.0"
-            xmlns="http://javafx.com/javafx/17"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="sn.application_messagerie_instantanee.controller.LoginController"
-            style="-fx-background-color: #F5F1EB;">
+<AnchorPane prefHeight="480.0" prefWidth="520.0" style="-fx-background-color: #ECE5DD;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sn.application_messagerie_instantanee.controller.LoginController">
 
-    <VBox alignment="TOP_LEFT" layoutX="60.0" layoutY="50.0" prefWidth="400.0" spacing="0">
+    <!-- Bande verte en haut style WhatsApp -->
+    <HBox alignment="CENTER" layoutX="0.0" layoutY="0.0" prefHeight="140.0" prefWidth="520.0" style="-fx-background-color: #075E54;">
+        <VBox alignment="CENTER" spacing="6">
+            <!-- Icône bulle message -->
+            <StackPane>
+                <Circle radius="32" style="-fx-fill: #25D366;" />
+                <Label style="-fx-font-size: 28px;" text="💬" />
+            </StackPane>
+            <Label style="-fx-font-size: 22px; -fx-text-fill: #FFFFFF; -fx-font-weight: bold;" text="SenApp" />
+        </VBox>
+    </HBox>
 
-        <Label text="MESSAGERIE INSTANTANÉE"
-               style="-fx-font-size: 10px; -fx-text-fill: #8A8070;">
-            <VBox.margin><Insets bottom="14"/></VBox.margin>
+    <!-- Carte blanche centrée -->
+    <VBox layoutX="60.0" layoutY="160.0" prefWidth="400.0" spacing="0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 12, 0, 0, 4); -fx-padding: 30 32 30 32;">
+
+        <Label style="-fx-font-size: 22px; -fx-text-fill: #075E54; -fx-font-weight: bold;" text="Connexion">
+            <VBox.margin><Insets bottom="4" /></VBox.margin>
         </Label>
 
-        <Label text="Bon retour parmi nous."
-               style="-fx-font-size: 30px; -fx-text-fill: #0D0D0D; -fx-font-family: 'Georgia'; -fx-font-style: italic;">
-            <VBox.margin><Insets bottom="6"/></VBox.margin>
+        <Label style="-fx-font-size: 12px; -fx-text-fill: #999999;" text="Entrez vos identifiants pour continuer">
+            <VBox.margin><Insets bottom="22" /></VBox.margin>
         </Label>
 
-        <Label text="Connectez-vous pour rejoindre la conversation."
-               style="-fx-font-size: 13px; -fx-text-fill: #8A8070;">
-            <VBox.margin><Insets bottom="30"/></VBox.margin>
+        <!-- Identifiant -->
+        <Label style="-fx-font-size: 11px; -fx-text-fill: #075E54; -fx-font-weight: bold;" text="Identifiant">
+            <VBox.margin><Insets bottom="5" /></VBox.margin>
         </Label>
-
-        <Label text="IDENTIFIANT"
-               style="-fx-font-size: 10px; -fx-text-fill: #8A8070;">
-            <VBox.margin><Insets bottom="6"/></VBox.margin>
-        </Label>
-
-        <TextField fx:id="txt_username"
-                   promptText="Entrez votre identifiant"
-                   prefHeight="42.0" prefWidth="400.0"
-                   style="-fx-background-color: #EDE8DF; -fx-border-color: #D4CDC2; -fx-border-width: 1.5; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 10 16; -fx-font-size: 14px;">
-            <VBox.margin><Insets bottom="18"/></VBox.margin>
+        <TextField fx:id="txt_username" prefHeight="44.0" prefWidth="336.0" promptText="Votre nom d'utilisateur" style="-fx-background-color: #F0F0F0; -fx-border-color: #CCCCCC; -fx-border-width: 0 0 2 0; -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 10 16; -fx-font-size: 14px; -fx-text-fill: #222222;">
+            <VBox.margin><Insets bottom="18" /></VBox.margin>
         </TextField>
 
-        <Label text="MOT DE PASSE"
-               style="-fx-font-size: 10px; -fx-text-fill: #8A8070;">
-            <VBox.margin><Insets bottom="6"/></VBox.margin>
+        <!-- Mot de passe -->
+        <Label style="-fx-font-size: 11px; -fx-text-fill: #075E54; -fx-font-weight: bold;" text="Mot de passe">
+            <VBox.margin><Insets bottom="5" /></VBox.margin>
         </Label>
-
-        <PasswordField fx:id="txt_password"
-                       promptText="••••••••"
-                       prefHeight="42.0" prefWidth="400.0"
-                       style="-fx-background-color: #EDE8DF; -fx-border-color: #D4CDC2; -fx-border-width: 1.5; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 10 16; -fx-font-size: 14px;">
-            <VBox.margin><Insets bottom="30"/></VBox.margin>
+        <PasswordField fx:id="txt_password" prefHeight="44.0" prefWidth="336.0" promptText="••••••••" style="-fx-background-color: #F0F0F0; -fx-border-color: #CCCCCC; -fx-border-width: 0 0 2 0; -fx-background-radius: 8; -fx-border-radius: 8; -fx-padding: 10 16; -fx-font-size: 14px;">
+            <VBox.margin><Insets bottom="26" /></VBox.margin>
         </PasswordField>
 
-        <HBox spacing="12">
-            <Button fx:id="btn_connecter"
-                    text="Se Connecter"
-                    onAction="#seConnecter"
-                    prefHeight="42.0" prefWidth="155.0"
-                    mnemonicParsing="false"
-                    style="-fx-background-color: #0D0D0D; -fx-text-fill: #F5F1EB; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 4; -fx-cursor: hand;"/>
-            <Button text="Créer un compte"
-                    onAction="#allerInscription"
-                    prefHeight="42.0" prefWidth="155.0"
-                    mnemonicParsing="false"
-                    style="-fx-background-color: transparent; -fx-text-fill: #8A8070; -fx-border-color: #D4CDC2; -fx-border-width: 1.5; -fx-border-radius: 4; -fx-background-radius: 4; -fx-font-size: 13px; -fx-cursor: hand;"/>
-        </HBox>
+        <!-- Boutons -->
+        <Button fx:id="btn_connecter" mnemonicParsing="false" onAction="#seConnecter" prefHeight="46.0" prefWidth="336.0" style="-fx-background-color: #25D366; -fx-text-fill: #FFFFFF; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 24; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(37,211,102,0.4), 8, 0, 0, 3);" text="SE CONNECTER">
+            <VBox.margin><Insets bottom="12" /></VBox.margin>
+        </Button>
 
-        <Label fx:id="lbl_message"
-               prefWidth="400.0"
-               style="-fx-font-size: 12px; -fx-text-fill: #C84B2F;">
-            <VBox.margin><Insets top="16"/></VBox.margin>
-        </Label>
+        <Button mnemonicParsing="false" onAction="#allerInscription" prefHeight="46.0" prefWidth="336.0" style="-fx-background-color: transparent; -fx-text-fill: #075E54; -fx-border-color: #075E54; -fx-border-width: 2; -fx-border-radius: 24; -fx-background-radius: 24; -fx-font-size: 14px; -fx-font-weight: bold; -fx-cursor: hand;" text="Créer un compte">
+            <VBox.margin><Insets bottom="14" /></VBox.margin>
+        </Button>
 
+        <Label fx:id="lbl_message" prefWidth="336.0" style="-fx-font-size: 12px; -fx-text-fill: #E53935; -fx-font-weight: bold; -fx-alignment: CENTER;" />
     </VBox>
+
 </AnchorPane>

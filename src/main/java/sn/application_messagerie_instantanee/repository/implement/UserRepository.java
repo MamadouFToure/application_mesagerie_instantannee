@@ -43,16 +43,7 @@ public class UserRepository implements IUserRepository {
 
     @Override
     public List<User> findAll() {
-        return entityManager.createQuery(
-                        "SELECT u FROM User u", User.class)
-                .getResultList();
-    }
-
-    @Override
-    public List<User> findAllOnline() {
-        return entityManager.createQuery(
-                        "SELECT u FROM User u WHERE u.status = :status", User.class)
-                .setParameter("status", StatusEnum.ONLINE)
+        return entityManager.createQuery("SELECT u FROM User u", User.class)
                 .getResultList();
     }
 
@@ -64,16 +55,6 @@ public class UserRepository implements IUserRepository {
     }
 
     @Override
-    public void delete(Long id) {
-        User user = findById(id);
-        if (user != null) {
-            entityManager.getTransaction().begin();
-            entityManager.remove(user);
-            entityManager.getTransaction().commit();
-        }
-    }
-
-    @Override
     public void updateStatus(Long id, StatusEnum status) {
         User user = findById(id);
         if (user != null) {
@@ -82,11 +63,10 @@ public class UserRepository implements IUserRepository {
         }
     }
 
-    // Méthode ajoutée : mettre tous les users OFFLINE en une seule transaction
+    @Override
     public void mettreToUsOffline() {
         entityManager.getTransaction().begin();
-        entityManager.createQuery(
-                        "UPDATE User u SET u.status = :status")
+        entityManager.createQuery("UPDATE User u SET u.status = :status")
                 .setParameter("status", StatusEnum.OFFLINE)
                 .executeUpdate();
         entityManager.getTransaction().commit();

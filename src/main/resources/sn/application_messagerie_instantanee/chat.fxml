@@ -7,89 +7,78 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
 
-<AnchorPane prefHeight="520.0" prefWidth="860.0"
-            xmlns="http://javafx.com/javafx/17"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="sn.application_messagerie_instantanee.controller.ChatController"
-            style="-fx-background-color: #F5F1EB;">
+<AnchorPane prefHeight="580.0" prefWidth="900.0" style="-fx-background-color: #ECE5DD;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sn.application_messagerie_instantanee.controller.ChatController">
 
-    <!-- ═══ TOPBAR ═══ -->
-    <HBox layoutX="0.0" layoutY="0.0" prefWidth="860.0" prefHeight="56.0"
-          alignment="CENTER_LEFT" spacing="0"
-          style="-fx-background-color: #F5F1EB; -fx-border-color: transparent transparent #D4CDC2 transparent; -fx-border-width: 0 0 1.5 0;">
+    <!-- ═══ TOPBAR WHATSAPP VERT FONCÉ ═══ -->
+    <HBox alignment="CENTER_LEFT" layoutX="0.0" layoutY="0.0" prefHeight="60.0" prefWidth="900.0" spacing="0" style="-fx-background-color: #075E54; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 6, 0, 0, 3);">
 
-        <!-- Logo -->
-        <Label text="Messagerie"
-               style="-fx-font-size: 18px; -fx-text-fill: #0D0D0D; -fx-font-family: 'Georgia'; -fx-font-style: italic; -fx-padding: 0 0 0 20;">
-        </Label>
+        <StackPane style="-fx-padding: 0 0 0 16;">
+            <Circle radius="18" style="-fx-fill: #25D366;" />
+            <Label style="-fx-font-size: 16px;" text="💬" />
+        </StackPane>
 
-        <!-- Spacer -->
-        <Region HBox.hgrow="ALWAYS"/>
+        <Label style="-fx-font-size: 20px; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-padding: 0 0 0 10;" text="SenApp" />
 
-        <!-- Connecté label -->
-        <Label text="Connecté : "
-               style="-fx-font-size: 13px; -fx-text-fill: #8A8070;"/>
+        <Region HBox.hgrow="ALWAYS" />
 
-        <Label fx:id="lbl_user_connecte"
-               prefWidth="180.0"
-               style="-fx-font-size: 13px; -fx-text-fill: #0D0D0D; -fx-font-weight: bold;"/>
+        <HBox alignment="CENTER_LEFT" spacing="6" style="-fx-padding: 0 10 0 0;">
+            <Circle radius="7" style="-fx-fill: #25D366;" />
+            <Label fx:id="lbl_user_connecte" style="-fx-font-size: 13px; -fx-text-fill: #FFFFFF; -fx-font-weight: bold;" />
+        </HBox>
 
-        <!-- Deconnexion button -->
-        <Button fx:id="btn_deconnecter"
-                text="Déconnexion"
-                onAction="#seDeconnecter"
-                mnemonicParsing="false"
-                prefHeight="32.0"
-                style="-fx-background-color: transparent; -fx-text-fill: #8A8070; -fx-border-color: #D4CDC2; -fx-border-width: 1.5; -fx-border-radius: 4; -fx-background-radius: 4; -fx-font-size: 12px; -fx-cursor: hand; -fx-padding: 6 16;">
-            <HBox.margin><Insets right="20" left="16"/></HBox.margin>
+        <Button fx:id="btn_deconnecter" mnemonicParsing="false" onAction="#seDeconnecter" prefHeight="34.0" style="-fx-background-color: rgba(255,255,255,0.15); -fx-text-fill: #FFFFFF; -fx-border-color: rgba(255,255,255,0.4); -fx-border-width: 1.5; -fx-border-radius: 20; -fx-background-radius: 20; -fx-font-size: 12px; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 6 16;" text="⏻  Déconnexion">
+            <HBox.margin><Insets left="10" right="16" /></HBox.margin>
         </Button>
     </HBox>
 
-    <!-- ═══ MAIN CONTENT ═══ -->
-    <HBox layoutX="0.0" layoutY="57.0" prefWidth="860.0" prefHeight="463.0" spacing="0">
+    <!-- ═══ CONTENU PRINCIPAL ═══ -->
+    <HBox layoutX="0.0" layoutY="60.0" prefHeight="520.0" prefWidth="900.0" spacing="0">
 
-        <!-- ── Sidebar users ── -->
-        <VBox prefWidth="220.0" prefHeight="463.0"
-              style="-fx-background-color: #F5F1EB; -fx-border-color: transparent #D4CDC2 transparent transparent; -fx-border-width: 0 1.5 0 0;">
+        <!-- ── SIDEBAR UTILISATEURS ── -->
+        <VBox prefHeight="520.0" prefWidth="240.0" style="-fx-background-color: #FFFFFF; -fx-border-color: transparent #E0E0E0 transparent transparent; -fx-border-width: 0 1 0 0;">
 
-            <Label text="UTILISATEURS"
-                   style="-fx-font-size: 10px; -fx-text-fill: #8A8070; -fx-padding: 14 18; -fx-border-color: transparent transparent #D4CDC2 transparent; -fx-border-width: 0 0 1 0; -fx-pref-width: 220;">
-            </Label>
+            <HBox alignment="CENTER_LEFT" prefHeight="50.0" prefWidth="240.0" style="-fx-background-color: #F6F6F6; -fx-border-color: transparent transparent #E0E0E0 transparent; -fx-border-width: 0 0 1 0; -fx-padding: 0 16;">
+                <Label style="-fx-font-size: 13px; -fx-text-fill: #075E54; -fx-font-weight: bold;" text="💬  Discussions" />
+            </HBox>
 
-            <ListView fx:id="lv_users"
-                      prefHeight="413.0" prefWidth="220.0"
-                      style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 14px; -fx-padding: 4 0;"/>
+            <ListView fx:id="lv_users" prefHeight="470.0" prefWidth="240.0" style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-font-size: 14px; -fx-padding: 4 0;" VBox.vgrow="ALWAYS" />
         </VBox>
 
-        <!-- ── Messages + Input ── -->
-        <VBox prefWidth="640.0" prefHeight="463.0" spacing="0">
+        <!-- ── ZONE MESSAGES ── -->
+        <VBox prefHeight="520.0" prefWidth="660.0" spacing="0">
 
-            <!-- Messages list -->
-            <ListView fx:id="lv_messages"
-                      prefHeight="390.0" prefWidth="640.0"
-                      VBox.vgrow="ALWAYS"
-                      style="-fx-background-color: #FAFAF8; -fx-border-color: transparent; -fx-font-size: 14px; -fx-padding: 12;"/>
+            <!-- ✅ En-tête avec nom dynamique et statut -->
+            <HBox alignment="CENTER_LEFT" prefHeight="58.0" prefWidth="660.0" spacing="12" style="-fx-background-color: #F0F0F0; -fx-border-color: transparent transparent #E0E0E0 transparent; -fx-border-width: 0 0 1 0; -fx-padding: 0 18;">
 
-            <!-- Input bar -->
-            <HBox prefHeight="73.0" prefWidth="640.0"
-                  alignment="CENTER" spacing="12"
-                  style="-fx-background-color: #FFFFFF; -fx-border-color: #D4CDC2 transparent transparent transparent; -fx-border-width: 1.5 0 0 0; -fx-padding: 14 16;">
+                <!-- Avatar rond -->
+                <StackPane>
+                    <Circle radius="20" style="-fx-fill: #B2DFDB;" />
+                    <Label style="-fx-font-size: 16px;" text="👤" />
+                </StackPane>
 
-                <TextField fx:id="txt_message"
-                           promptText="Écrivez un message…"
-                           prefHeight="44.0"
-                           HBox.hgrow="ALWAYS"
-                           style="-fx-background-color: #EDE8DF; -fx-border-color: #D4CDC2; -fx-border-width: 1.5; -fx-border-radius: 22; -fx-background-radius: 22; -fx-padding: 10 20; -fx-font-size: 14px;"/>
+                <!-- Nom + statut -->
+                <VBox spacing="3">
+                    <Label fx:id="lbl_nom_conversation" style="-fx-font-size: 14px; -fx-text-fill: #222222; -fx-font-weight: bold;" text="Sélectionnez une conversation" />
+                    <Label fx:id="lbl_statut_conversation" style="-fx-font-size: 11px; -fx-text-fill: #25D366;" text="" />
+                </VBox>
+            </HBox>
 
-                <Button fx:id="btn_envoyer"
-                        text="Envoyer"
-                        onAction="#envoyerMessage"
-                        mnemonicParsing="false"
-                        prefHeight="44.0" prefWidth="90.0"
-                        style="-fx-background-color: #0D0D0D; -fx-text-fill: #F5F1EB; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 22; -fx-cursor: hand;"/>
+            <!-- Liste des messages -->
+            <ListView fx:id="lv_messages" prefHeight="390.0" prefWidth="660.0" style="-fx-background-color: #ECE5DD; -fx-border-color: transparent; -fx-font-size: 14px; -fx-padding: 10;" VBox.vgrow="ALWAYS" />
+
+            <!-- Barre de saisie -->
+            <HBox alignment="CENTER" prefHeight="68.0" prefWidth="660.0" spacing="10" style="-fx-background-color: #F0F0F0; -fx-border-color: #E0E0E0 transparent transparent transparent; -fx-border-width: 1 0 0 0; -fx-padding: 12 16;">
+
+                <Button mnemonicParsing="false" prefHeight="44.0" prefWidth="44.0" style="-fx-background-color: transparent; -fx-font-size: 20px; -fx-cursor: hand; -fx-background-radius: 22;" text="😊" />
+
+                <TextField fx:id="txt_message" prefHeight="44.0" promptText="Écrivez un message…" style="-fx-background-color: #FFFFFF; -fx-border-color: #CCCCCC; -fx-border-width: 1; -fx-border-radius: 22; -fx-background-radius: 22; -fx-padding: 10 20; -fx-font-size: 14px; -fx-text-fill: #222222;" HBox.hgrow="ALWAYS" />
+
+                <Button fx:id="btn_envoyer" mnemonicParsing="false" onAction="#envoyerMessage" prefHeight="44.0" prefWidth="44.0" style="-fx-background-color: #25D366; -fx-text-fill: #FFFFFF; -fx-font-size: 18px; -fx-font-weight: bold; -fx-background-radius: 22; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(37,211,102,0.5), 6, 0, 0, 2);" text="➤" />
             </HBox>
         </VBox>
     </HBox>

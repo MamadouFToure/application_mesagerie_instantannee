@@ -32,7 +32,7 @@ public class Server {
 
                 ClientHandler clientHandler = new ClientHandler(socket);
                 Thread thread = new Thread(clientHandler);
-                thread.setDaemon(false); // thread principal, pas daemon
+                thread.setDaemon(false);
                 thread.start();
             }
 

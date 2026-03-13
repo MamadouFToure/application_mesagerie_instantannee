@@ -31,6 +31,8 @@ public class ChatController {
     @FXML private ListView<String> lv_messages;
     @FXML private ListView<String> lv_users;
     @FXML private TextField txt_message;
+    @FXML private Label lbl_nom_conversation;
+    @FXML private Label lbl_statut_conversation;
 
     private User userConnecte;
     private User userSelectionne;
@@ -41,22 +43,31 @@ public class ChatController {
 
     public void initialiser(User user) {
         this.userConnecte = user;
-        lbl_user_connecte.setText("Connecté : " + user.getUsername()
-                + " (" + user.getRole().label + ")");
+        lbl_user_connecte.setText(user.getUsername() + " (" + user.getRole().label + ")");
         lv_messages.setItems(messages);
         lv_users.setItems(users);
 
         lv_users.setOnMouseClicked(event -> {
-            String usernameSelectionne = lv_users.getSelectionModel().getSelectedItem();
-            if (usernameSelectionne != null) {
-                chargerHistorique(usernameSelectionne);
+            String usernameAvecStatut = lv_users.getSelectionModel().getSelectedItem();
+            if (usernameAvecStatut != null) {
+                String username = usernameAvecStatut
+                        .replace("🟢 ", "")
+                        .replace("🔴 ", "");
+
+                lbl_nom_conversation.setText(username);
+
+                if (usernameAvecStatut.startsWith("🟢")) {
+                    lbl_statut_conversation.setText("● en ligne");
+                    lbl_statut_conversation.setStyle("-fx-font-size: 11px; -fx-text-fill: #25D366;");
+                } else {
+                    lbl_statut_conversation.setText("● hors ligne");
+                    lbl_statut_conversation.setStyle("-fx-font-size: 11px; -fx-text-fill: #999999;");
+                }
+
+                chargerHistorique(usernameAvecStatut);
             }
         });
-
-        // ✅ Démarrer l'écoute EN PREMIER
         demarrerEcoute();
-
-        // ✅ Attendre que le thread soit prêt puis charger
         new Thread(() -> {
             try {
                 Thread.sleep(200);
@@ -65,10 +76,8 @@ public class ChatController {
                 Thread.currentThread().interrupt();
             }
         }).start();
-
-        // ✅ Rafraîchir toutes les 5 secondes
         Timeline timeline = new Timeline(
-                new KeyFrame(Duration.seconds(5), e -> chargerUtilisateurs())
+                new KeyFrame(Duration.seconds(2), e -> chargerUtilisateurs())
         );
         timeline.setCycleCount(Timeline.INDEFINITE);
         timeline.play();
@@ -85,8 +94,10 @@ public class ChatController {
             request.setContenu(contenu);
             ClientSocket.getInstance().envoyerRequete(request);
             txt_message.clear();
-            // ✅ Recharger l'historique pour voir son propre message
-            chargerHistorique("🟢 " + userSelectionne.getUsername());
+            String statutActuel = userSelectionne.getStatus().name().equals("ONLINE")
+                    ? "🟢 " : "🔴 ";
+            chargerHistorique(statutActuel + userSelectionne.getUsername());
+
         } catch (IOException e) {
             afficherAlerte("Erreur lors de l'envoi du message.");
         }
@@ -151,8 +162,12 @@ public class ChatController {
                         case "GET_USERS":
                             if (response.isSuccess()) {
                                 Platform.runLater(() -> {
+                                    String selectedUsername = userSelectionne != null
+                                            ? userSelectionne.getUsername() : null;
+
                                     listeUsers = response.getUsers();
                                     users.clear();
+
                                     for (User u : listeUsers) {
                                         if (!u.getUsername().equals(userConnecte.getUsername())) {
                                             if (userConnecte.getRole() == RoleEnum.ORGANISATEUR
@@ -160,6 +175,24 @@ public class ChatController {
                                                 String statut = u.getStatus().name().equals("ONLINE")
                                                         ? "🟢 " : "🔴 ";
                                                 users.add(statut + u.getUsername());
+                                            }
+                                        }
+                                    }
+
+                                    if (selectedUsername != null) {
+                                        for (User u : listeUsers) {
+                                            if (u.getUsername().equals(selectedUsername)) {
+                                                userSelectionne = u;
+                                                if (u.getStatus().name().equals("ONLINE")) {
+                                                    lbl_statut_conversation.setText("● en ligne");
+                                                    lbl_statut_conversation.setStyle(
+                                                            "-fx-font-size: 11px; -fx-text-fill: #25D366;");
+                                                } else {
+                                                    lbl_statut_conversation.setText("● hors ligne");
+                                                    lbl_statut_conversation.setStyle(
+                                                            "-fx-font-size: 11px; -fx-text-fill: #999999;");
+                                                }
+                                                break;
                                             }
                                         }
                                     }
@@ -182,22 +215,23 @@ public class ChatController {
                             break;
 
                         case "SEND_MESSAGE":
-                            // confirmation ignorée, déjà géré par chargerHistorique
                             break;
 
                         case "NEW_MESSAGE":
                             Message message = response.getMessageObj();
                             Platform.runLater(() -> {
                                 String senderUsername = message.getSender().getUsername();
-
-                                // ✅ Toujours afficher le message reçu directement
                                 messages.add(senderUsername + " : " + message.getContenu());
-
-                                // ✅ Mettre à jour userSelectionne si pas encore défini
+                                chargerUtilisateurs();
+                                // Mettre à jour userSelectionne si pas encore défini
                                 if (userSelectionne == null) {
                                     for (User u : listeUsers) {
                                         if (u.getUsername().equals(senderUsername)) {
                                             userSelectionne = u;
+                                            lbl_nom_conversation.setText(senderUsername);
+                                            lbl_statut_conversation.setText("● en ligne");
+                                            lbl_statut_conversation.setStyle(
+                                                    "-fx-font-size: 11px; -fx-text-fill: #25D366;");
                                             break;
                                         }
                                     }

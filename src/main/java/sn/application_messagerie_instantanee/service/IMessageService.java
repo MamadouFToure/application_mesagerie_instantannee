@@ -10,5 +10,4 @@ public interface IMessageService {
     List<Message> getHistorique(Long senderId, Long receiverId);
     List<Message> getMessagesEnAttente(Long receiverId);
     void marquerCommeRecu(Long messageId);
-    void marquerCommeLu(Long messageId);
 }

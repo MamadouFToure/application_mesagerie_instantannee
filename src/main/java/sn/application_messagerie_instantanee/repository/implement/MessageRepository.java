@@ -28,7 +28,7 @@ public class MessageRepository implements IMessageRepository {
         return entityManager.find(Message.class, id);
     }
 
-    // Historique de conversation entre deux utilisateurs (RG8 : ordre chronologique)
+    // RG8 : historique par ordre chronologique
     @Override
     public List<Message> findConversation(Long senderId, Long receiverId) {
         return entityManager.createQuery(
@@ -41,7 +41,7 @@ public class MessageRepository implements IMessageRepository {
                 .getResultList();
     }
 
-    // Messages en attente pour un utilisateur hors ligne (RG6)
+    // RG6 : messages en attente pour utilisateur hors ligne
     @Override
     public List<Message> findPendingMessages(Long receiverId) {
         return entityManager.createQuery(
@@ -57,15 +57,5 @@ public class MessageRepository implements IMessageRepository {
         entityManager.getTransaction().begin();
         entityManager.merge(message);
         entityManager.getTransaction().commit();
-    }
-
-    @Override
-    public void delete(Long id) {
-        Message message = findById(id);
-        if (message != null) {
-            entityManager.getTransaction().begin();
-            entityManager.remove(message);
-            entityManager.getTransaction().commit();
-        }
     }
 }

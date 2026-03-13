@@ -31,10 +31,10 @@ public class ClientSocket {
     }
 
     public void connecter() throws IOException {
-        if (estConnecte()) return; // évite double connexion
+        if (estConnecte()) return;
         socket = new Socket(HOST, PORT);
         output = new ObjectOutputStream(socket.getOutputStream());
-        output.flush(); // Très important !
+        output.flush();
         input = new ObjectInputStream(socket.getInputStream());
     }
 
@@ -48,11 +48,10 @@ public class ClientSocket {
     }
 
     public boolean estConnecte() {
-        return socket != null && socket.isConnected() && !socket.isClosed();
+        return socket != null && !socket.isClosed();
     }
 
     public void fermer() throws IOException {
         if (socket != null) socket.close();
     }
-
 }

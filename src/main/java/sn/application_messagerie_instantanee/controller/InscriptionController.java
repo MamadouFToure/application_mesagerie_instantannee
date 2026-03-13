@@ -67,8 +67,6 @@ public class InscriptionController {
             lbl_message.setText(response.getMessage());
 
             if (response.isSuccess()) {
-                // ✅ Fermer le socket après inscription
-                // pour que LoginController puisse créer une nouvelle connexion propre
                 ClientSocket.getInstance().fermer();
                 ClientSocket.resetInstance();
                 aller_connexion(event);

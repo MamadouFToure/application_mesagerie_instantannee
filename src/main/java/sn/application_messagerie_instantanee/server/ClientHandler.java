@@ -78,7 +78,7 @@ public class ClientHandler implements Runnable {
 
     private void traiterLogin(Request request) {
         try {
-            // RG3 : gérer double connexion AVANT authService
+            // gérer double connexion AVANT authService
             if (Server.clientsConnectes.containsKey(request.getUsername())) {
                 ClientHandler ancienClient = Server.clientsConnectes.get(request.getUsername());
                 ancienClient.deconnexionPropre();
@@ -95,7 +95,7 @@ public class ClientHandler implements Runnable {
             response.setUser(user);
             envoyerReponse(response);
 
-            // RG6 : livrer les messages en attente
+            // livrer les messages en attente
             livrerMessagesEnAttente(user);
 
         } catch (Exception e) {
@@ -122,7 +122,6 @@ public class ClientHandler implements Runnable {
     private void traiterLogout() {
         if (userConnecte != null) {
             logger.info("Déconnexion : " + userConnecte.getUsername()); // RG12
-            // ✅ Envoyer la réponse AVANT de fermer le socket
             envoyerReponse(Response.success("LOGOUT", "Déconnexion réussie."));
             deconnexionPropre();
         }
@@ -131,16 +130,26 @@ public class ClientHandler implements Runnable {
     private void traiterEnvoiMessage(Request request) {
         try {
             User receiver = userRepository.findByUsername(request.getReceiverUsername());
+
+            // vérifier le statut réel depuis clientsConnectes
+            boolean receiverConnecte = Server.clientsConnectes.containsKey(receiver.getUsername());
+            if (receiverConnecte) {
+                receiver.setStatus(StatusEnum.ONLINE);
+            } else {
+                receiver.setStatus(StatusEnum.OFFLINE);
+            }
+
             Message message = messageService.envoyerMessage(userConnecte, receiver, request.getContenu());
 
-            logger.info("Message envoyé de " + userConnecte.getUsername() + " à " + receiver.getUsername()); // RG12
+            logger.info("Message envoyé de " + userConnecte.getUsername()
+                    + " à " + receiver.getUsername());
 
             Response response = Response.success("SEND_MESSAGE", "Message envoyé.");
             response.setMessageObj(message);
             envoyerReponse(response);
 
-            // Livrer en temps réel si destinataire connecté
-            if (receiver.getStatus() == StatusEnum.ONLINE) {
+            // livrer en temps réel si destinataire vraiment connecté en mémoire
+            if (receiverConnecte) {
                 Response notif = Response.success("NEW_MESSAGE", "Nouveau message.");
                 notif.setMessageObj(message);
                 Server.envoyerAuClient(receiver.getUsername(), notif);
@@ -169,6 +178,14 @@ public class ClientHandler implements Runnable {
     private void traiterGetUsers() {
         try {
             List<User> users = userRepository.findAll();
+            for (User u : users) {
+                if (Server.clientsConnectes.containsKey(u.getUsername())) {
+                    u.setStatus(StatusEnum.ONLINE);
+                } else {
+                    u.setStatus(StatusEnum.OFFLINE);
+                }
+            }
+
             Response response = Response.success("GET_USERS", "Liste récupérée.");
             response.setUsers(users);
             envoyerReponse(response);
@@ -181,7 +198,7 @@ public class ClientHandler implements Runnable {
     private void livrerMessagesEnAttente(User user) {
         List<Message> messagesEnAttente = messageService.getMessagesEnAttente(user.getId());
         for (Message message : messagesEnAttente) {
-            // ✅ Marquer RECU avant l'envoi (RG6)
+            // Marquer RECU avant l'envoi
             messageService.marquerCommeRecu(message.getId());
             Response notif = Response.success("NEW_MESSAGE", "Message en attente.");
             notif.setMessageObj(message);
@@ -201,7 +218,7 @@ public class ClientHandler implements Runnable {
     public void deconnexionPropre() {
         try {
             if (userConnecte != null) {
-                // RG4 : statut OFFLINE à la déconnexion
+                // statut OFFLINE à la déconnexion
                 authService.deconnexion(userConnecte.getId());
                 Server.clientsConnectes.remove(userConnecte.getUsername());
                 userConnecte = null;

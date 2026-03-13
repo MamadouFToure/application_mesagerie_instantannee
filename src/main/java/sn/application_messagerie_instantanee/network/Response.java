@@ -10,13 +10,13 @@ public class Response implements Serializable {
     private static final long serialVersionUID = 1L;
 
     private boolean success;
-    private String message;       // message d'erreur ou de succès
-    private String type;          // LOGIN, REGISTER, LOGOUT, MESSAGE, HISTORY, USERS
+    private String message;
+    private String type;
 
-    private User user;            // utilisateur connecté
-    private List<User> users;     // liste des utilisateurs
-    private Message messageObj;   // message envoyé
-    private List<Message> messages; // historique
+    private User user;
+    private List<User> users;
+    private Message messageObj;
+    private List<Message> messages;
 
     // Constructeurs
     public Response() {}

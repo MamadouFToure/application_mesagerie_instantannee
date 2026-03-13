@@ -19,21 +19,19 @@ public class AuthService implements IAuthService {
 
     @Override
     public User inscription(String username, String password, RoleEnum role) {
-        // RG1 : username doit être unique
+        // username doit être unique
         if (usernameExiste(username)) {
             throw new RuntimeException("Ce nom d'utilisateur existe déjà.");
         }
 
-        // RG9 : mot de passe haché
+        // mot de passe haché
         String passwordHache = BCrypt.hashpw(password, BCrypt.gensalt());
-
         User user = new User();
         user.setUsername(username);
         user.setPassword(passwordHache);
         user.setRole(role);
         user.setStatus(StatusEnum.OFFLINE);
         user.setDateCreation(LocalDateTime.now());
-
         userRepository.insert(user);
         return user;
     }
@@ -42,34 +40,29 @@ public class AuthService implements IAuthService {
     public User connexion(String username, String password) {
         User user = userRepository.findByUsername(username);
 
-        // RG2 : vérifier que l'utilisateur existe
+        // vérifier que l'utilisateur existe
         if (user == null) {
             throw new RuntimeException("Utilisateur introuvable.");
         }
 
-        // RG9 : vérifier le mot de passe haché
+        // vérifier le mot de passe haché
         if (!BCrypt.checkpw(password, user.getPassword())) {
             throw new RuntimeException("Mot de passe incorrect.");
         }
 
-        // ✅ RG3 : la double connexion est gérée dans ClientHandler
-        // avant l'appel à cette méthode, donc pas de vérification ici
-
-        // RG4 : à la connexion le statut devient ONLINE
+        // à la connexion le statut devient ONLINE
         userRepository.updateStatus(user.getId(), StatusEnum.ONLINE);
         user.setStatus(StatusEnum.ONLINE);
-
         return user;
     }
 
     @Override
     public void deconnexion(Long userId) {
-        // RG4 : à la déconnexion le statut devient OFFLINE
+        // à la déconnexion le statut devient OFFLINE
         userRepository.updateStatus(userId, StatusEnum.OFFLINE);
     }
 
-    @Override
-    public boolean usernameExiste(String username) {
+    private boolean usernameExiste(String username) {
         return userRepository.findByUsername(username) != null;
     }
 }

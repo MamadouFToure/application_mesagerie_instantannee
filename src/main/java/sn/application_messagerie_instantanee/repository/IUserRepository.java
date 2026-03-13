@@ -10,9 +10,7 @@ public interface IUserRepository {
     User findById(Long id);
     User findByUsername(String username);
     List<User> findAll();
-    List<User> findAllOnline();
     void update(User user);
-    void delete(Long id);
     void updateStatus(Long id, StatusEnum status);
     void mettreToUsOffline();
 }
